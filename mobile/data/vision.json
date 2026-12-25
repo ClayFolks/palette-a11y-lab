@@ -1,0 +1,69 @@
+{
+  "note": "Severity 1.0 matrices from Machado, Oliveira and Fernandes (2009), applied in linear RGB. Achromatopsia uses relative luminance.",
+  "types": [
+    {
+      "id": "protanopia",
+      "label": "Protanopia",
+      "detail": "No red cones",
+      "matrix": [
+        0.152286,
+        1.052583,
+        -0.204868,
+        0.114503,
+        0.786281,
+        0.099216,
+        -0.003882,
+        -0.048116,
+        1.051998
+      ]
+    },
+    {
+      "id": "deuteranopia",
+      "label": "Deuteranopia",
+      "detail": "No green cones",
+      "matrix": [
+        0.367322,
+        0.860646,
+        -0.227968,
+        0.280085,
+        0.672501,
+        0.047413,
+        -0.01182,
+        0.04294,
+        0.968881
+      ]
+    },
+    {
+      "id": "tritanopia",
+      "label": "Tritanopia",
+      "detail": "No blue cones",
+      "matrix": [
+        1.255528,
+        -0.076749,
+        -0.178779,
+        -0.078411,
+        0.930809,
+        0.147602,
+        0.004733,
+        0.691367,
+        0.3039
+      ]
+    },
+    {
+      "id": "achromatopsia",
+      "label": "Achromatopsia",
+      "detail": "No color vision",
+      "matrix": [
+        0.2126,
+        0.7152,
+        0.0722,
+        0.2126,
+        0.7152,
+        0.0722,
+        0.2126,
+        0.7152,
+        0.0722
+      ]
+    }
+  ]
+}

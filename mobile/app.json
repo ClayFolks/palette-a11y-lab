@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Palette A11y Lab",
+    "slug": "palette-a11y-lab",
+    "version": "1.0.0",
+    "description": "Color palette and accessibility studio: generate UI palettes, simulate color blindness, check WCAG AA and AAA contrast, and export CSS variables or JSON design tokens. Made by Farbod Yekta.",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.clayfolks.palettea11ylab"
+    },
+    "android": {
+      "package": "com.clayfolks.palettea11ylab",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#111111"
+      }
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Made by Farbod Yekta. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Palette A11y Lab: accessible color palette studio</title>
+<meta name="description" content="Generate UI palettes, check WCAG contrast, simulate color blindness and export design tokens.">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Palette A11y Lab</h1>
+  <div class="tools">
+    <label>Harmony <select id="harmony"></select></label>
+    <label>Start from <select id="starter"></select></label>
+    <button id="undo" type="button" disabled>Undo</button>
+    <button id="shuffle" type="button" class="solid">Shuffle</button>
+  </div>
+</header>
+
+<section id="strips" class="strips" aria-label="Palette"></section>
+
+<main>
+  <section class="contrast">
+    <div class="head"><h2>Contrast</h2><p id="score" role="status"></p><button id="fixAll" type="button">Fix failing colors</button></div>
+    <div class="scroll"><table><thead><tr><th scope="col">Use</th><th scope="col">Sample</th><th scope="col">Ratio</th><th scope="col">AA text</th><th scope="col">AAA text</th><th scope="col">Large text</th><th scope="col"><span class="sr">Fix</span></th></tr></thead><tbody id="checks"></tbody></table></div>
+  </section>
+
+  <section class="vision">
+    <div class="head"><h2>Color vision</h2></div>
+    <div id="vision" class="vision-grid"></div>
+  </section>
+
+  <section class="preview">
+    <div class="head"><h2>In a real screen</h2>
+      <label>See it as <select id="viewAs"></select></label>
+      <label class="check"><input id="darkMode" type="checkbox"> Dark version</label>
+    </div>
+    <div id="mock" class="mock">
+      <div class="mock-nav"><strong>Greenhouse</strong><span>Plants</span><span>Schedule</span><span class="badge">3 due</span></div>
+      <div class="mock-body">
+        <div><h3>Water the ferns today</h3><p>The soil sensor in the north bed reads 18%. Ferns do best above 30%. <a href="#mock" class="mock-link">See the history</a></p>
+          <div class="mock-actions"><span class="b1">Start watering</span><span class="b2">Remind me later</span></div></div>
+        <div class="mock-chart" role="img" aria-label="Sample bar chart using the palette colors"><i style="height:44%"></i><i style="height:70%"></i><i style="height:34%"></i><i style="height:88%"></i><i style="height:58%"></i><i style="height:26%"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scales"><div class="head"><h2>Shade scales</h2><p>Select a shade to copy it.</p></div><div id="scales"></div></section>
+
+  <section class="export">
+    <div class="head"><h2>Export</h2>
+      <div class="seg" role="group" aria-label="Format"><button type="button" data-format="css" aria-pressed="true">CSS variables</button><button type="button" data-format="json" aria-pressed="false">JSON tokens</button><button type="button" data-format="tailwind" aria-pressed="false">Tailwind theme</button></div>
+    </div>
+    <pre id="code" tabindex="0"></pre>
+    <div class="tools"><button id="copyCode" type="button" class="solid">Copy</button><button id="download" type="button">Download</button><button id="share" type="button">Copy share link</button><span id="note" role="status"></span></div>
+  </section>
+</main>
+<footer><p>Contrast follows WCAG 2.2. Simulations are approximations, so test with real people too.</p><p>Copyright (c) 2026 ClayFolks. MIT License.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
