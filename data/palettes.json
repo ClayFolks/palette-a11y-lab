@@ -1,0 +1,98 @@
+{
+  "note": "Starter palettes in role order: ink, primary, secondary, accent, paper.",
+  "roles": [
+    {
+      "id": "ink",
+      "label": "Ink",
+      "use": "Text and dark surfaces"
+    },
+    {
+      "id": "primary",
+      "label": "Primary",
+      "use": "Buttons and links"
+    },
+    {
+      "id": "secondary",
+      "label": "Secondary",
+      "use": "Supporting actions"
+    },
+    {
+      "id": "accent",
+      "label": "Accent",
+      "use": "Highlights and badges"
+    },
+    {
+      "id": "paper",
+      "label": "Paper",
+      "use": "Page background"
+    }
+  ],
+  "palettes": [
+    {
+      "id": "harbor",
+      "name": "Harbor",
+      "colors": [
+        "#16202c",
+        "#0b6e69",
+        "#a63d1f",
+        "#f3b61f",
+        "#f7f4ea"
+      ]
+    },
+    {
+      "id": "orchard",
+      "name": "Orchard",
+      "colors": [
+        "#1f2a1c",
+        "#3d6b22",
+        "#9b2c3f",
+        "#f0a35e",
+        "#fbf8f1"
+      ]
+    },
+    {
+      "id": "signal",
+      "name": "Signal",
+      "colors": [
+        "#121826",
+        "#1d4ed8",
+        "#b4234a",
+        "#ffd23f",
+        "#f5f7fb"
+      ]
+    },
+    {
+      "id": "plum",
+      "name": "Plum",
+      "colors": [
+        "#25182b",
+        "#7a2e83",
+        "#1f6f78",
+        "#f2b5a7",
+        "#faf6f8"
+      ]
+    },
+    {
+      "id": "clay",
+      "name": "Clay",
+      "colors": [
+        "#2b1d17",
+        "#a2472b",
+        "#3f5d73",
+        "#d9b44a",
+        "#f8f1e9"
+      ]
+    },
+    {
+      "id": "risky",
+      "name": "Low-contrast trap",
+      "colors": [
+        "#6d7681",
+        "#6fb7d6",
+        "#e59a9a",
+        "#ffe08a",
+        "#ffffff"
+      ]
+    }
+  ]
+}
