@@ -1,12 +1,14 @@
 // Made by Farbod Yekta.
 // App shell is served from cache and refreshed in the background, so the app opens offline.
 const PREFIX = "palette-a11y-lab-";
-const VERSION = PREFIX + "v1";
+const VERSION = PREFIX + "v2";
 const SHELL = [
   "./",
   "index.html",
   "styles.css",
   "core.js",
+  "license-core.js",
+  "pro-gate.js",
   "app.js",
   "data/palettes.json",
   "data/vision.json",
