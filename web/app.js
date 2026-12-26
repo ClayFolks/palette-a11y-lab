@@ -7,6 +7,34 @@ const KEY = "palette-a11y-lab";
 let data, vision, palette, format = "css";
 const locked = new Set(), history = [], strips = {};
 
+// ---------- ClayFolks Pro gate ----------
+let pro = null;
+const FREE_STARTERS = ["harbor", "orchard"];
+function isPro() { return Boolean(pro && pro.isUnlocked()); }
+function needPro(name) { return pro ? pro.requirePro(name) : false; }
+function applyProGating() {
+  const G = window.ClayFolksGate;
+  if (!G) return;
+  const lk = !isPro();
+  const blocks = [
+    [document.querySelector("section.vision"), "Color Vision Simulation", "See your palette through protanopia, deuteranopia, tritanopia and monochromacy, and which colors look alike, with Pro."],
+    [document.querySelector("section.preview"), "Real-Screen Preview", "Preview the palette in a real UI mock, as different color-vision types, and in a dark version, with Pro."],
+    [document.querySelector("section.scales"), "Shade Scales", "Generate and copy 50-900 shade scales for primary, secondary and accent with Pro."],
+    [document.querySelector("section.export"), "Export CSS Variables & JSON Tokens", "Copy or download CSS variables and JSON design tokens, and share palette links, with Pro."],
+  ];
+  for (const [host, title, text] of blocks) {
+    if (!host) continue;
+    if (lk) G.overlay(host, title, text); else G.removeOverlay(host);
+  }
+  G.markTab($("fixAll"), lk);
+  for (const o of $("starter").options) {
+    const l = lk && o.value && !FREE_STARTERS.includes(o.value);
+    o.disabled = Boolean(l);
+    const baseName = o.dataset.base || (o.dataset.base = o.textContent.replace(/ 🔒 Pro$/, ""));
+    o.textContent = baseName + (l ? " 🔒 Pro" : "");
+  }
+}
+
 function setPalette(next, remember = true) {
   if (remember && palette && toHash(next) !== toHash(palette)) { history.push(palette); if (history.length > 50) history.shift(); }
   palette = { ...next };
@@ -37,6 +65,7 @@ function fixPair(c, p) {
   return next ? { ...p, [move]: next } : null;
 }
 function fixAll() {
+  if (!isPro()) { needPro("Fix failing colors"); return; }
   let p = { ...palette };
   if (contrast(p.ink, p.paper) < 7) { const ink = suggest(p.ink, p.paper, 7); if (ink) p.ink = ink; }
   for (let pass = 0; pass < 6; pass++) {
@@ -65,7 +94,7 @@ function render() {
     const s = el("span", { className: "sample", textContent: "Quick brown fox 123" }); s.style.background = c.bg; s.style.color = c.fg;
     const mark = (ok, must) => el("td", { className: ok ? "pass" : must ? "fail" : "miss", textContent: ok ? "Pass" : must ? "Fail" : "No" });
     const last = el("td");
-    if (!c.pass) { const b = el("button", { type: "button", textContent: "Fix", ariaLabel: "Fix " + c.name }); b.onclick = () => { const p = fixPair(c, palette); if (p) setPalette(p); else note("No lightness change can fix that pair."); }; last.append(b); }
+    if (!c.pass) { const b = el("button", { type: "button", textContent: "Fix", ariaLabel: "Fix " + c.name }); b.onclick = () => { if (!isPro()) { needPro("Fix failing colors"); return; } const p = fixPair(c, palette); if (p) setPalette(p); else note("No lightness change can fix that pair."); }; last.append(b); }
     const outline = c.need === 3;
     if (outline) { s.style.color = palette.ink; s.style.border = "2px solid " + c.fg; s.textContent = "you@example.com"; }
     return el("tr", {}, el("th", { scope: "row", textContent: c.name }), el("td", {}, s), el("td", { className: "ratio", textContent: c.shown + ":1" }), outline ? el("td", { className: c.ui ? "pass" : "fail", textContent: (c.ui ? "Pass" : "Fail") + " (needs 3:1)" }) : mark(c.aa, true), outline ? el("td", { textContent: "n/a" }) : mark(c.aaa), outline ? el("td", { textContent: "n/a" }) : mark(c.aaLarge), last);
@@ -84,6 +113,7 @@ function render() {
   }))));
   $("code").textContent = exportTokens(palette, format);
   $("undo").disabled = !history.length;
+  applyProGating();
   $("starter").value = (data.palettes.find((p) => p.colors.join() === ROLES.map((r) => palette[r]).join()) || { id: "" }).id;
   try { window.history.replaceState(null, "", "#" + toHash(palette)); localStorage.setItem(KEY, toHash(palette)); } catch { /* storage can be blocked */ }
 }
@@ -113,9 +143,21 @@ async function start() {
   $("harmony").append(...Object.entries(HARMONIES).map(([value, textContent]) => el("option", { value, textContent }))); $("harmony").value = "split";
   $("starter").append(el("option", { value: "", textContent: "Custom" }), ...data.palettes.map((p) => el("option", { value: p.id, textContent: p.name })));
   $("viewAs").append(el("option", { value: "", textContent: "Typical vision" }), ...vision.types.map((t) => el("option", { value: t.id, textContent: t.label })));
+  if (window.ClayFolksPro && window.ClayFolksProConfig) {
+    const cfg = window.ClayFolksProConfig;
+    pro = window.ClayFolksPro.init({
+      app: cfg.slug, buyBundleUrl: cfg.buyBundleUrl, buyAllUrl: cfg.buyAllUrl,
+      mount: "header.bar", freeLabel: "Free Mode",
+      onChange: () => { if (palette) render(); applyProGating(); },
+    });
+  }
   buildStrips();
   const asPalette = (p) => Object.fromEntries(ROLES.map((r, i) => [r, p.colors[i]]));
-  $("starter").onchange = (e) => { const p = data.palettes.find((x) => x.id === e.target.value); if (p) setPalette(asPalette(p)); };
+  $("starter").onchange = (e) => {
+    const p = data.palettes.find((x) => x.id === e.target.value);
+    if (p && !isPro() && !FREE_STARTERS.includes(p.id)) { needPro("The " + p.name + " starter palette"); e.target.value = ""; return; }
+    if (p) setPalette(asPalette(p));
+  };
   $("harmony").onchange = shuffle; $("shuffle").onclick = shuffle; $("fixAll").onclick = fixAll;
   $("undo").onclick = () => { const p = history.pop(); if (p) setPalette(p, false); };
   $("viewAs").onchange = $("darkMode").onchange = renderMock;
